@@ -136,6 +136,30 @@ main {
     margin: 0;
 }
 
+/* GOLDENE SONDERGESTALTUNG DER VIER HÖCHSTEN DIENSTGRADE */
+
+.rank-card.high-command-card {
+    border: 1px solid #F1D58B;
+    background: linear-gradient(145deg, #D5B66C, #B99442);
+    color: #071426;
+    box-shadow: 0 4px 14px rgba(213, 182, 108, .16);
+}
+
+.rank-card.high-command-card:hover {
+    border-color: #FFF0B2;
+    background: linear-gradient(145deg, #E8C875, #C9A34E);
+    box-shadow: 0 7px 20px rgba(213, 182, 108, .28);
+}
+
+.rank-card.high-command-card h3,
+.rank-card.high-command-card p {
+    color: #071426;
+}
+
+.rank-card.high-command-card .epaulette {
+    filter: drop-shadow(0 3px 5px rgba(50, 35, 8, .45));
+}
+
 /* LILA SONDERGESTALTUNG INNENMINISTER */
 
 .rank-card.minister-card {
@@ -515,9 +539,15 @@ groups.forEach(group => {
 
         const card = document.createElement("button");
 
-        card.className = type === "minister"
+        // Sonderfarben für Innenminister und höchste Polizeidienstgrade
+        const isMinister = type === "minister";
+        const isHighCommand = ["LPP", "LPVP", "PP", "PVP"].includes(abbr);
+
+        card.className = isMinister
             ? "rank-card minister-card"
-            : "rank-card";
+            : isHighCommand
+                ? "rank-card high-command-card"
+                : "rank-card";
 
         card.type = "button";
 
